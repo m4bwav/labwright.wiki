@@ -1,5 +1,7 @@
 - [Home](Home)
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Troubleshooting](Troubleshooting)
 - [Commands](Commands)
 - [FAQ](FAQ)
 - [Versions](Versions)

@@ -1,5 +1,3 @@
-# FAQ
-
 **Can labwright start or stop a job?**
 No. It only reads. Queueing, waiting on, stopping or restarting a server is the caller's job, and another session's server is never stopped or restarted.
 

@@ -1,5 +1,3 @@
-# Commands
-
 `lw.py [--hosts HOSTS] COMMAND`. `--hosts` names the registry file; the default is `$LABWRIGHT_HOME/hosts.json`. Every command only reads.
 
 | Command | What it answers |

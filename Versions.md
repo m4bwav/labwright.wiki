@@ -1,5 +1,3 @@
-# Versions
-
 | Version | Date | Changes |
 |---|---|---|
 | 0.2.0 | 2026-11-15 | First public release. Held VRAM on idle hosts is reported; `pick --vram` notes when a job will not fit; README, SECURITY.md. |

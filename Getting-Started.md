@@ -1,4 +1,10 @@
-# Getting started
+New to this? Do these in order, skipping any you already have.
+
+1. Python 3.10 or later. Skip if `python --version` prints 3.10 or later; otherwise see [Install Python](Install-Python).
+2. The plugin, as in [Install](#install) below.
+3. A `hosts.json` registry, as in [Write the registry](#write-the-registry). Each host's ComfyUI or Ollama, if you list them, is set up on that host; labwright only reads them.
+
+Stuck? See [Troubleshooting](Troubleshooting).
 
 ## Install
 
