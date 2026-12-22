@@ -23,7 +23,7 @@ labwright reads your hosts from a registry file, `hosts.json`, kept in a private
 2. Copy `skills/labwright/hosts.example.json` into it as `hosts.json`.
 3. Fill in each host: `name`, `os`, `local` (true when this machine can read the host's GPU and disks), `gpu` (`name`, `vram_gb`) or `unified_gb` for shared memory, `ram_gb`, `speed` (relative; faster hosts are tried first), `roles` (image, video, music, llm, train), `services` (`comfyui`, `ollama` or `http` with a URL) and `stores` (model folders).
 
-Top-level keys: `floor_gb` is the free space a download must leave (default 100) and `idle.gpu_busy_pct` is the GPU load at which a host counts as busy (default 15). The full format is in [registry.md](https://github.com/m4bwav/labwright/blob/main/skills/labwright/references/registry.md).
+Top-level keys: `floor_gb` is the free space a download must leave (default 100) and `idle.gpu_busy_pct` is the GPU load at which a host counts as busy (default 15). `idle.max_pending` is optional: a host with that many jobs waiting takes no more. On a host, `draining: true` takes it out of rotation while it finishes its work. The full format is in [registry.md](https://github.com/m4bwav/labwright/blob/main/skills/labwright/references/registry.md).
 
 A remote store whose disk cannot be read can carry `free_gb` with a `free_checked` date.
 
