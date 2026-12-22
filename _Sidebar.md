@@ -3,6 +3,7 @@
 - [Install Python](Install-Python)
 - [Troubleshooting](Troubleshooting)
 - [Commands](Commands)
+- [Command list](Command-List)
 - [FAQ](FAQ)
 - [Versions](Versions)
 
