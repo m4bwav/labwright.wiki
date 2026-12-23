@@ -9,6 +9,7 @@
 | `place --size GB [--role ROLE]` | which model stores keep the floor after a download |
 | `kvfit [MODEL...] [--host H] [--budget GB]` | the largest context a model can have and still stay on the GPU |
 | `bench MODEL... [--ctx N] [--save]` | tokens per second against a stored baseline |
+| `bench MODEL --parallel 1,2,4` | how many jobs at once the host really serves |
 | `free --host H [--apply]` | whether the models on a local host can be unloaded, and with `--apply` does it |
 | `doctor` | status plus drift between the registry and the probes |
 
@@ -149,6 +150,22 @@ gpu-box llama3.1:8b ctx=4096: decode 31.2 tok/s, prefill 3729 tok/s (711 prompt 
 - `spill`: part of the model is not on the card. Lower the context with `--ctx`.
 
 It refuses while another model is loaded, because the two would disturb each other. `--force` runs it anyway.
+
+### How many jobs at once
+
+```
+python lw.py bench llama3.1:8b --parallel 1,2,4
+```
+
+Twenty text jobs for one Ollama host: is it faster to send several at once? A server with one slot only queues the rest, and from outside that looks the same. `--parallel` sends one mixed batch of short and long prompts at each level and measures the whole host. Level 1 runs twice, first and last, so that a gain has to beat the noise between them.
+
+- `serial`: send one job at a time. More at once brings no clear gain, and each job waits longer for its first word.
+- `parallel`: it names how many to send.
+- `noisy`: the two runs of level 1 differ by more than 30%. Run it again.
+- `spill`: part of the model is not on the card.
+- `failed`: no usable comparison.
+
+A true gain near 1.2 times can be missed, above all with short answers. It takes a few minutes of the card's time and stores no baseline. It refuses while any model is loaded; with `--force` a loaded model keeps its context length and its unload time. New in 0.8.0.
 
 ## free
 
