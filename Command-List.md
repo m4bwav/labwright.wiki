@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `lw.py` 0.7.3, printed from the tool's own help.
+Every command of `lw.py` 0.8.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -189,7 +189,7 @@ Guarded: decode/prefill tok/s per Ollama model vs a stored baseline (lw\_bench.p
 
 ```text
 usage: lw.py bench [-h] [--host HOST] [--ctx CTX] [--runs RUNS] [--predict PREDICT] [--tol TOL]
-                   [--save] [--force] [--json]
+                   [--save] [--force] [--parallel 1,2,4] [--json]
                    model [model ...]
 
 positional arguments:
@@ -204,6 +204,9 @@ options:
   --tol TOL          slow when decode < (1 - tol) x baseline
   --save             store the medians as the baseline
   --force            run even when another model is loaded
+  --parallel 1,2,4   instead: how many requests at once the host really serves (lw_sweep.py).
+                     Refuses while any model is loaded; with --force a loaded MODEL keeps its
+                     context, not --ctx, and its keep_alive
   --json
 ```
 

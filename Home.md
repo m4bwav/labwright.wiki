@@ -6,7 +6,7 @@ It reads: HTTP GET requests and local read commands (`nvidia-smi` queries, disk 
 
 - [Getting started](Getting-Started): install, the registry, the first `doctor` run
 - [Commands](Commands): every `lw.py` command with examples
-- [Command list](Command-List): every command of `lw.py` 0.7.3 with its options, from the tool's own help.
+- [Command list](Command-List): every command of `lw.py` 0.8.0 with its options, from the tool's own help.
 - [FAQ](FAQ)
 - [Versions](Versions)
 
