@@ -1,5 +1,7 @@
 | Version | Date | Changes |
 |---|---|---|
+| 0.9.0 | 2026-12-25 | `kvfit` counts a quantized KV cache (`--kv`, registry `kv_cache`); a budget of 0 is refused. |
+| 0.8.1 | 2026-12-25 | `bench` refuses `--ctx`, `--runs` and `--predict` below 1; a run whose prompt was cut is an error and never a baseline. |
 | 0.7.2 | 2026-12-22 | Models under 2 GB no longer make a quiet host busy; `pick --role llm` uses a host that only has a model loaded; `status` says when a loaded model goes. |
 | 0.7.1 | 2026-12-12 | Research note: Qwen4-35B-A3B on a 12 GB card. Released with 0.7.2. |
 | 0.7.0 | 2026-12-03 | `bench`: speed of an Ollama model against a stored baseline. |

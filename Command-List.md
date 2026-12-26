@@ -167,7 +167,7 @@ Predicted max num\_ctx at 100% GPU per loaded or named Ollama model (lw\_kvfit.p
 <details><summary>Usage and options</summary>
 
 ```text
-usage: lw.py kvfit [-h] [--host HOST] [--budget BUDGET] [--json] [model ...]
+usage: lw.py kvfit [-h] [--host HOST] [--budget BUDGET] [--kv {f16,q8_0,q4_0}] [--json] [model ...]
 
 positional arguments:
   model
@@ -176,6 +176,8 @@ options:
   -h, --help       show this help message and exit
   --host HOST
   --budget BUDGET  VRAM budget in GB (default 14.5)
+  --kv {f16,q8_0,q4_0}
+                   the server's OLLAMA_KV_CACHE_TYPE (default: the registry's kv_cache, this machine's variable, else f16)
   --json
 ```
 

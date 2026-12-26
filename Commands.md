@@ -127,7 +127,7 @@ python lw.py kvfit llama3.1:8b
 gpu-box llama3.1:8b: kv=128.0 KiB/token base=5.46 GB (estimate) fit ctx=65536 -> 14.32 GB of 14.5 GB budget
 ```
 
-Predicts how much memory a longer context takes and names the largest one that stays on the card. Without a model it looks at the ones that are loaded. `--budget` sets the memory to plan for; the default of 14.5 GB suits a 16 GB card.
+Predicts how much memory a longer context takes and names the largest one that stays on the card. Without a model it looks at the ones that are loaded. `--budget` sets the memory to plan for; the default of 14.5 GB suits a 16 GB card. Since 0.9.0 it counts a quantized cache (`OLLAMA_KV_CACHE_TYPE` on the server): give the type with `--kv q8_0`, or as `kv_cache` for the host in the registry. In our test an 8B model went from 32768 to 65536 tokens that way.
 
 ## bench
 
